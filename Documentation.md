@@ -16,16 +16,17 @@ There are total three models implemented: **Quotes**, **Authors** and **ScarpedA
 
 ## Running The Project
 1. Clone repository
-2. pip install poetry
-3. poetry install
-4. poetry run app.py
+2. ```pip install poetry```
+3. ```poetry install```
+4. ```poetry run app.py```
 
 ## Usage
-### Authors endpoint
 <hr>
+
+## Authors endpoint
 <br>
 
-**POST** http://127.0.0.1:5000/authors/
+**POST** ```/authors/```
 
 REQUEST
 ```json
@@ -50,7 +51,7 @@ RESPONSE
 ```
 <br>
 
-**PUT** http://127.0.0.1:5000/authors/63e9ce592fd2f3f282e562b4/
+**PUT** ```/authors/63e9ce592fd2f3f282e562b4/```
 
 REQUEST
 ```json
@@ -66,14 +67,15 @@ RESPONSE
 ```
 <br>
 
-**DELETE** http://127.0.0.1:5000/authors/63e9ce592fd2f3f282e562b4/
+**DELETE** ```/authors/63e9ce592fd2f3f282e562b4/```
 
 RESPONSE
 ```json
+// Empty 204 Response
 ```
 <br>
 
-**GET** http://127.0.0.1:5000/authors/
+**GET** ```/authors/```
 
 RESPONSE
 ```json
@@ -98,7 +100,7 @@ RESPONSE
 ```
 <br>
 
-**GET** http://127.0.0.1:5000/quotes/63bfb6768a1d693e030d61ce/
+**GET** ```/quotes/63bfb6768a1d693e030d61ce/```
 
 RESPONSE
 ```json
@@ -113,13 +115,12 @@ RESPONSE
 }
 ```
 
-
-
-### Quotes endpoint
 <hr>
+
+## Quotes endpoint
 <br>
 
-**POST** http://127.0.0.1:5000/quotes/
+**POST** ```/quotes/```
 
 REQUEST
 ```json
@@ -153,7 +154,7 @@ RESPONSE
 ```
 <br>
 
-**PUT** http://127.0.0.1:5000/quotes/63e9d0c0de4c217f12948bdb/
+**PUT** ```/quotes/63e9d0c0de4c217f12948bdb/```
 
 REQUEST
 ```json
@@ -169,16 +170,17 @@ RESPONSE
 ```
 <br>
 
-**DELETE** http://127.0.0.1:5000/quotes/63e9d0c0de4c217f12948bdb/
+**DELETE** ```/quotes/63e9d0c0de4c217f12948bdb/```
 
 RESPONSE
 ```json
+// Empty 204 Response
 ```
 <br>
 
-**GET** http://127.0.0.1:5000/quotes/
+**GET** ```/quotes/
 
-RESPONSE
+```RESPONSE
 ```json
 {
     "_id": "63bfc7d1ee2902be104ed523",
@@ -215,7 +217,7 @@ RESPONSE
 ```
 <br>
 
-**GET** http://127.0.0.1:5000/quotes/63bfc866ee2902be104ed525/
+**GET** ```/quotes/63bfc866ee2902be104ed525/```
 
 RESPONSE
 ```json
@@ -244,7 +246,7 @@ In this API we are using "https://quotes.toscrape.com/" to scrape quotes data an
 
 <br>
 
-**GET** http://127.0.0.1:5000/scrape/quotes/
+**GET** ```/scrape/quotes/```
 here, we are just creating authors with partial data like 'name' and link of author profile, (ScarpedAuthors) to link with each quote.
 
 RESPONSE
@@ -255,7 +257,7 @@ RESPONSE
 }
 ```
 
-**GET** http://127.0.0.1:5000/scrape/authors/
+**GET** ```/scrape/authors/```
 here, we are updating scraped authors information by scraping author details from using author profile link.
 
 RESPONSE
