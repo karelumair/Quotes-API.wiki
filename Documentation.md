@@ -265,7 +265,7 @@ RESPONSE
 ```json
 {
     "message": "Scraping task started!",
-    "task_id": 2fd8ffe6-b632-47aa-a7f4-31a7a384da14,
+    "task_id": "2fd8ffe6-b632-47aa-a7f4-31a7a384da14",
 }
 ```
 
@@ -276,7 +276,7 @@ RESPONSE
 ```json
 {
     "message": "Scraping task started!",
-    "task_id": 2fd8ffe6-b632-47aa-a7f4-31a7a384da14,
+    "task_id": "2fd8ffe6-b632-47aa-a7f4-31a7a384da14",
 }
 ```
 
