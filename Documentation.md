@@ -289,3 +289,8 @@ RESPONSE
     "task_status": "IN_PROGRESS"
 }
 ```
+<br>
+Note:
+
+* task_status: "PENDING" means task_id does not exists.
+* task_statue: "SUCCESS" means task is completed.
