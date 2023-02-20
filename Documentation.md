@@ -20,6 +20,18 @@ There are total three models implemented: **Quotes**, **Authors** and **ScarpedA
 3. ```poetry install```
 4. ```poetry run app.py```
 
+### Celery Setup
+1. Install message broker for the celery for ex. "redis"
+2. Add celery broker configuration to .env file. For ex.
+```
+CELERY_BROKER_URL=redis://localhost
+CELERY_RESULT_BACKEND=redis://localhost
+```
+3. Start celery worker before accessing celery tasks endpoints.
+```
+celery -A make_celery worker --loglevel info
+```
+
 ## Usage
 <hr>
 
@@ -244,26 +256,36 @@ RESPONSE
 <hr>
 In this API we are using "https://quotes.toscrape.com/" to scrape quotes data and add it to the database.
 
-<br>
+<br> <br>
 
-**GET** ```/scrape/quotes/```
+**GET** ```/scrape/quotes/``` <br>
 here, we are just creating authors with partial data like 'name' and link of author profile, (ScarpedAuthors) to link with each quote.
 
 RESPONSE
 ```json
 {
-    "message": "Data scraping successful!",
-    "n_records": 100,
+    "message": "Scraping task started!",
+    "task_id": 2fd8ffe6-b632-47aa-a7f4-31a7a384da14,
 }
 ```
 
-**GET** ```/scrape/authors/```
+**GET** ```/scrape/authors/``` <br>
 here, we are updating scraped authors information by scraping author details from using author profile link.
 
 RESPONSE
 ```json
 {
-    "message": "Author Data updated successfully!",
-    "n_records": 40,
+    "message": "Scraping task started!",
+    "task_id": 2fd8ffe6-b632-47aa-a7f4-31a7a384da14,
+}
+```
+
+**GET** ```/scrape/tasks/2fd8ffe6-b632-47aa-a7f4-31a7a384da14/``` <br>
+check status of celery tasks
+
+RESPONSE
+```json
+{
+    "task_status": "IN_PROGRESS"
 }
 ```
