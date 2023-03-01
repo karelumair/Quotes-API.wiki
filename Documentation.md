@@ -32,6 +32,23 @@ CELERY_RESULT_BACKEND=redis://localhost
 celery -A make_celery worker --loglevel info
 ```
 
+<hr>
+
+### Using Docker
+To use docker to run application follow the steps:
+
+1. [Install Docker](https://docs.docker.com/engine/install/)
+2. Set Environment variables in `.bashrc` file. for ex.
+```bash
+export MONGODB_HOST=localhost
+export MONGODB_PORT=27017
+export MONGODB_DATABASE=db_name
+export MONGODB_USERNAME=username
+export MONGODB_PASSWORD=password
+export ENV=prod # Environments: "test", "prod", "dev"
+```
+3. `docker compose up` to start the application
+
 ## Usage
 <hr>
 
