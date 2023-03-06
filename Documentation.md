@@ -10,9 +10,9 @@ There are total three models implemented: **Quotes**, **Authors** and **ScarpedA
 
 **Main libraries used**:
 1. [Flask-RESTful](https://flask-restful.readthedocs.io/en/latest/) - restful API library.
-1. [Flask-Mongoengine](https://docs.mongoengine.org/projects/flask-mongoengine/en/latest/) - provides integration with MongoDB.
-1. [Selenium](https://selenium-python.readthedocs.io/) - tool used for scraping web data.
-
+2. [Flask-Mongoengine](https://docs.mongoengine.org/projects/flask-mongoengine/en/latest/) - provides integration with MongoDB.
+3. [Selenium](https://selenium-python.readthedocs.io/) - tool used for scraping web data.
+4. Pydantic - For request body validation
 
 ## Running The Project
 1. Clone repository
@@ -37,8 +37,8 @@ celery -A make_celery worker --loglevel info
 ### Using Docker
 To use docker to run application follow the steps:
 
-1. [Install Docker](https://docs.docker.com/engine/install/)
-2. Set Environment variables in `.bashrc` file. for ex.
+1. [Install & Setup Docker](https://docs.docker.com/engine/install/)
+2. Set Environment variables in the running system (ex., by updating `.bashrc`)
 ```bash
 export MONGODB_HOST=localhost
 export MONGODB_PORT=27017
@@ -47,7 +47,8 @@ export MONGODB_USERNAME=username
 export MONGODB_PASSWORD=password
 export ENV=prod # Environments: "test", "prod", "dev"
 ```
-3. `docker compose up` to start the application
+3. Start the application
+> docker compose up --build
 
 ## Usage
 <hr>
