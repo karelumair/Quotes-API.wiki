@@ -314,4 +314,5 @@ RESPONSE
 Note:
 
 * task_status: "PENDING" means task_id does not exists.
-* task_statue: "SUCCESS" means task is completed.
+* task_status: "SUCCESS" means task is completed.
+* task_status: "FAILED" means task failed.
