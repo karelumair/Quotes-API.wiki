@@ -38,14 +38,17 @@ celery -A make_celery worker --loglevel info
 To use docker to run application follow the steps:
 
 1. [Install & Setup Docker](https://docs.docker.com/engine/install/)
-2. Set Environment variables in the running system (ex., by updating `.bashrc`)
+2. Set Environment variables in the running system (ex., by updating `.bashrc` file)
 ```bash
-export MONGODB_HOST=localhost
+export MONGODB_HOST="localhost"
 export MONGODB_PORT=27017
-export MONGODB_DATABASE=db_name
-export MONGODB_USERNAME=username
-export MONGODB_PASSWORD=password
-export ENV=prod # Environments: "test", "prod", "dev"
+export MONGODB_DATABASE="db_name"
+export MONGODB_USERNAME="username"
+export MONGODB_PASSWORD="password"
+export CELERY_BROKER_URL=message_broker_url # Ex. "redis://localhost"
+export CELERY_RESULT_BACKEND=message_broker_url # Ex. "redis://localhost"
+export LIMITER_STORAGE_URI=message_broker_url # Ex. "redis://localhost"
+export ENV="prod" # Environments: "test", "prod", "dev"
 ```
 3. Start the application
 > docker compose up --build
